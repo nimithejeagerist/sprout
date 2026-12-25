@@ -20,7 +20,7 @@ void oled_init(void) {
     oled_cmd(0x8D); oled_cmd(0x14);
     oled_cmd(0x20); oled_cmd(0x00);
     oled_cmd(0xA1);                          // 0xA0 if mirrored left/right
-    oled_cmd(0xC8);                          // 0xC0 if upside down
+    oled_cmd(0xC0);                          // 0xC0 if upside down
     oled_cmd(0xDA); oled_cmd(0x12);
     oled_cmd(0x81); oled_cmd(0xCF);
     oled_cmd(0xD9); oled_cmd(0xF1);
@@ -28,6 +28,10 @@ void oled_init(void) {
     oled_cmd(0xA4);
     oled_cmd(0xA6);
     oled_cmd(0xAF);
+}
+
+void oled_power(bool on) {
+    oled_cmd(on ? 0xAF: 0xAE);
 }
 
 void oled_flush(const uint8_t *buf) {

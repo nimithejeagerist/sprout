@@ -1,5 +1,6 @@
 #include "gfx.h"
 #include <string.h>
+#include <stdlib.h>
 #include "oled.h"
 
 static uint8_t fb[OLED_BUF_SIZE];
@@ -39,6 +40,32 @@ void gfx_fill_rrect(int x, int y, int w, int h, int r, bool on) {
             int ddx = dx - cx, ddy = dy - cy;
             if (ddx * ddx + ddy * ddy <= 4 * r * r) {
                 gfx_pixel(x + px, y + py, on);
+            }
+        }
+    }
+}
+
+// A heart is a tilted square plus a circle on each of its two upper sides.
+// All maths is in doubled coordinates so it stays whole numbers and symmetric.
+void gfx_fill_heart(int cx, int cy, int d, bool on) {
+    if (d < 1) {
+        return;
+    }
+    int reach = d * 13 / 10 + 1;
+    for (int py = -reach; py <= d + 1; py++) {
+        for (int px = -reach; px <= reach; px++) {
+            int X = 2 * px;
+            int Y = 2 * py;
+            int inside = abs(X) + abs(Y) <= 2 * d;
+            if (!inside) {
+                int ly = Y + d;
+                int lx = X + d;
+                int rx = X - d;
+                inside = (lx * lx + ly * ly <= 2 * d * d) ||
+                         (rx * rx + ly * ly <= 2 * d * d);
+            }
+            if (inside) {
+                gfx_pixel(cx + px, cy + py, on);
             }
         }
     }

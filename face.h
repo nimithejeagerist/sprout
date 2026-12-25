@@ -7,6 +7,9 @@ typedef enum {
     EXPR_NOTICE,
     EXPR_CURIOUS,
     EXPR_HAPPY,
+    EXPR_LOVE,
+    EXPR_SLEEPY,
+    EXPR_ASLEEP,
     EXPR_COUNT,
 } expression_t;
 

@@ -20,3 +20,8 @@
 #define MOOD_FALL_PER_S   250    // how fast mood drains (slower = lingers longer)
 #define MOOD_HOLD_MS      400    // after the face changes, wait this long before changing again
 #define MOOD_HYSTERESIS    60    // mood must drop this far below a band's edge to leave it
+
+// ---- Rest: how long with nobody around before Sprout dozes off ----
+// Short while testing. For the desk, something like 120000 and 600000 (2 and 10 minutes).
+#define REST_DROWSY_MS   20000    // nobody for this long -> sleepy eyes
+#define REST_ASLEEP_MS   40000    // nobody for this long -> eyes close, then the screen turns off
