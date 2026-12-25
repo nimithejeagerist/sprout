@@ -8,7 +8,7 @@
 #define MODE_EYES 1
 #define MODE_SENSOR 2
 
-# define MODE MODE_SENSOR
+# define MODE MODE_EYES
 
 #include <stdio.h>
 #include <string.h>
@@ -46,7 +46,7 @@ static void oled_cmd(uint8_t c) {
 }
 
 static void oled_init(void) {
-    sleep_ms(100);
+    sleep_ms(300);
     oled_cmd(0xAE);
     oled_cmd(0xD5); oled_cmd(0x80);
     oled_cmd(0xA8); oled_cmd(0x3F);
@@ -149,7 +149,9 @@ static void glance(int from_x, int to_x) {
 }
 
 int main(void) {
+    stdio_init_all();
     bus_init();
+    sleep_ms(500);
     oled_init();
     while (true) {
         show(100, 0);   sleep_ms(1500);
