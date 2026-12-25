@@ -35,7 +35,7 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(sprout sprout.c VL53L4CD_api.c)
+add_executable(sprout main.c i2c_bus.c oled.c gfx.c face.c distance.c behavior.c VL53L4CD_api.c)
 
 pico_set_program_name(sprout "sprout")
 pico_set_program_version(sprout "0.1")
