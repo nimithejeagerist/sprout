@@ -8,7 +8,11 @@ static int failures = 0;
 #define CHECK(cond) do { if (!(cond)) { printf("FAIL line %d: %s\n", __LINE__, #cond); failures++; } } while (0)
 
 int main(void) {
+    // too close to measure: bad readings while in LOVE are held much longer
     behavior_init();
+    behavior_update(50, 0);
+    for (int i = 0; i < 19; i++) CHECK(behavior_update(23, 2) == ZONE_LOVE);
+    CHECK(behavior_update(23, 2) == ZONE_NONE);         // 20th bad reading
     CHECK(behavior_update(1000, 0) == ZONE_NONE);       // far away
     CHECK(behavior_update(700,  0) == ZONE_NOTICE);
     CHECK(behavior_update(400,  0) == ZONE_CURIOUS);

@@ -34,12 +34,15 @@ void behavior_init(void) {
 
 zone_t behavior_update(uint16_t mm, uint8_t status) {
     if (status != 0) {
-        // No usable target. Only believe "nobody is there" after several in a row.
-        if (++bad_in_a_row >= LOST_READINGS_NEEDED) {
+        // No usable target. Only believe "nobody is there" after several in a row,
+        // and wait longer if the last thing we saw was right up against the sensor
+        // (too close to measure looks the same as nothing there).
+        int needed = (current == ZONE_LOVE) ? LOST_READINGS_CLOSE : LOST_READINGS_NEEDED;
+        if (++bad_in_a_row >= needed) {
             current = ZONE_NONE;
         }
         return current;
-    }
+    }    
     bad_in_a_row = 0;
 
     // Stay in the current zone until we are clearly past its edge.

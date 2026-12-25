@@ -47,3 +47,13 @@ void gfx_fill_rrect(int x, int y, int w, int h, int r, bool on) {
 const uint8_t *gfx_buffer(void) {
     return fb;
 }
+
+void gfx_fill_circle(int cx, int cy, int r, bool on) {
+    for (int py = -r; py <= r; py++) {
+        for (int px = -r; px <= r; px++) {
+            if (px * px + py * py <= r * r) {
+                gfx_pixel(cx + px, cy + py, on);
+            }
+        }
+    }
+}

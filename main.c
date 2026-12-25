@@ -8,6 +8,17 @@
 
 #define FRAME_MS 33     // about 30 frames per second
 
+// For now each zone maps straight to an expression (love borrows happy).
+static expression_t expression_for(zone_t z) {
+    switch (z) {
+        case ZONE_NOTICE:  return EXPR_NOTICE;
+        case ZONE_CURIOUS: return EXPR_CURIOUS;
+        case ZONE_HAPPY:
+        case ZONE_LOVE:    return EXPR_HAPPY;
+        default:           return EXPR_IDLE;
+    }
+}
+
 int main(void) {
     stdio_init_all();
     i2c_bus_init();
@@ -29,6 +40,7 @@ int main(void) {
             zone_t z = behavior_update(d.mm, d.status);
             if (z != zone) {
                 zone = z;
+                face_set_expression(expression_for(zone), to_ms_since_boot(get_absolute_time()));
                 printf("zone: %s   (status=%u, %u mm)\n", zone_name(zone), d.status, d.mm);
             }
         }
